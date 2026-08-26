@@ -1,0 +1,44 @@
+# Secrets
+.env*
+
+# Virtual environments
+.venv/
+venv/
+env/*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.spec.bak
+
+# Testing / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# Test artefacts produced by tools/
+sample_ja.wav
+*.mp3
+
+# Whisper models, should never be committed
+models/
+*.bin
+*.onnx
+
+# Logs
+*.log
+logs/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini

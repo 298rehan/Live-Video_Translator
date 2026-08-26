@@ -1,0 +1,26 @@
+# LiveTranslate Overlay - core runtime requirements (Windows)
+#
+# Install:  pip install -r requirements.txt
+#
+# GPU (optional, NVIDIA only) -- see requirements-cuda.txt and the README.
+# Everything here works on CPU only.
+
+# --- Desktop UI -------------------------------------------------------------
+PyQt6>=6.6
+
+# --- Speech recognition (local / offline) -----------------------------------
+faster-whisper>=1.1.0
+ctranslate2>=4.5.0
+
+# --- Audio -----------------------------------------------------------------
+# WASAPI loopback capture of Windows system playback audio.
+PyAudioWPatch>=0.2.12.6
+numpy>=1.24
+
+# --- Config / secrets -------------------------------------------------------
+python-dotenv>=1.0
+
+# --- Optional translation providers ----------------------------------------
+# Only needed if you switch the translation provider away from the default
+# offline Whisper translator. Both are small, pure-Python packages.
+anthropic>=0.40          # provider: "claude"  (needs ANTHROPIC_API_KEY in .env)

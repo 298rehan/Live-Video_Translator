@@ -1,0 +1,5 @@
+# Development / test-only dependencies.
+-r requirements.txt
+
+pytest>=8.0
+edge-tts>=7.0     # used by tools/speak_japanese.py to generate test speech

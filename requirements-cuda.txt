@@ -1,0 +1,27 @@
+# Optional NVIDIA GPU acceleration for faster-whisper / CTranslate2.
+#
+#   pip install -r requirements-cuda.txt
+#
+# These are the CUDA 12 runtime libraries CTranslate2 links against. They ship
+# as normal Windows wheels, so you do NOT need to install the CUDA Toolkit or
+# cuDNN by hand. The app locates the DLLs inside these packages automatically
+# at startup (see app/utils/device.py).
+#
+# Requires an NVIDIA GPU and a recent driver (CUDA 12 capable, driver >= 525).
+
+nvidia-cublas-cu12>=12.3
+nvidia-cudnn-cu12>=9.0,<10
+
+# These are large (roughly 500 MB each) and pip cannot resume a failed
+# download - it restarts from zero. On a slow or unreliable connection, fetch
+# them with a resuming downloader and install from disk instead:
+#
+#   curl.exe -L -C - -O <wheel-url>          # re-run until it completes
+#   pip install --no-index --no-deps .\nvidia_*.whl
+#
+# Wheel URLs come from https://pypi.org/project/nvidia-cublas-cu12/#files and
+# .../nvidia-cudnn-cu12/#files (pick the py3-none-win_amd64 files).
+#
+# Size tip: cuDNN 9.6.0.74 is the smallest 9.x Windows wheel (~480 MB, versus
+# ~700 MB for the newest). CTranslate2 only needs cuDNN 9.x, so pinning
+# nvidia-cudnn-cu12==9.6.0.74 is a legitimate way to save a download.
